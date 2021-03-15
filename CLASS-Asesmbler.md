@@ -51,9 +51,10 @@ For example, if the input assembly instruction was the string `addi $s0, $s0, 5`
 The following describes the assembler at a high level (you might need to refer to your MIPS greencard from 552 to remember the exact fields):
 * Look at mnemonic (args[0]). Assign opcode field and funct field.
 * Look at (args[1]). Depending on the instruction, that can be a label/immediate to encode, or a register field to encode.
-* Look at (args[2]). This can again be a register field to encode, 
+* Look at (args[2]). This can again be a register field to encode, or the immediates for store instructions, for example.
+* Look at (args[3]). This can be an immediate, including for branch instructions, or a third register argument (rt) for R-format instructions.
 
-Once the program has converted each of the arguments into their respective bitfields, the function uses generic_mips32_encode to pack the binary values into a compact 32-bit instruction word.
+Once the program has converted each of the arguments into the corresponding bitfields, the function uses generic_mips32_encode to pack the binary values into a compact 32-bit instruction word.
 
 ### Endian
 I noticed a lot of your teams opted to use Little Endian for your ISA. That is fine, but you will need to switch CLASS to output little endian. To do so, go to `mips.h`, find the class definition for MIPS_32, and change `virtual ISA_Attrib::endian get_endian() { return ISA_Attrib::CPU_BIG_ENDIAN; }` to `virtual ISA_Attrib::endian get_endian() { return ISA_Attrib::CPU_LITTLE_ENDIAN; }.`
