@@ -4,7 +4,7 @@ The first part of the CLASS system is the assembler.
 
 ## Building It
 CLASS is built rather easily with no dependencies except the usual clib. It has only been tested on Linux.
-To build it, just type `make class` in the repository root folder. To run it, navigate to the newly created "bin" directory and then
+To build it, just type `make bin/class` in the repository root folder. To run it, navigate to the newly created "bin" directory and then
 type `./class`:
 
 Or you can just run it directly:
