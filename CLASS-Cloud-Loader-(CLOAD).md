@@ -6,7 +6,7 @@ The master branch currently has a "dumb" version of CLOAD which is mostly used f
 
 The "devcloud" branch has an experimental version of CLOAD which links into several libraries from the [OPAE-SDK](https://github.com/OPAE/OPAE-SDK) in order to support FPGA DMA. That being said, it will not build or run except for on Intel(R) DevCloud(TM), unless you build the OPAE-SDK(TM) and the MPF Intel(R) Building Block modules on your local Linux installation. It is not stable and there's a bit more work to link it up with CCI-P RTL, but it's worth keeping this in mind for when it's ready.
 
-To build either version, just type in `make cload` in the repository root folder.
+To build either version, just type in `make bin/cload` in the repository root folder.
 
 ## Running CLOAD
 To run CLOAD you can either navigate to bin and type ./cload, or you can run it directly with `./bin/cload`.
