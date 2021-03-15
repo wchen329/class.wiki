@@ -32,8 +32,11 @@ If you want to import a file into your address space starting at address 0x0, pe
 Or maybe you want to do the opposite, pack bytes from address 0 to 100 into a file called random.dump:
 `.sr -s random.dump 0x0,100`
 
-You also might want to wait until a byte on the FPGA to become the value 0x10:
+You also might want to wait until the byte at address 0x200 to become the value 0x10:
 `.wait 0x200 0x10 0`
+
+You can also take a peek at the bytes at addresses 0 through 10 in memory:
+`.mem 0:10`
 
 (Tip: you can interrupt .wait using CTRL+C)
 
