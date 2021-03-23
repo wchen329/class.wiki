@@ -2,9 +2,9 @@
 The second part of CLASS is of course, the Cloud Loader. CLOAD is used to make files and input bytes (like maybe your CPU instructions or input datasets) visible to the FPGA.
 
 ## Note About Building
-The master branch currently has a "dumb" version of CLOAD which is mostly used for testing off the DevCloud. It does not interface with FPGAs, and is currently available for those who want to test out how CLOAD is intended to work (except for FPGA connectivity, it is more or less feature complete).
+The master branch has an experimental version of CLOAD which links into several libraries from the [OPAE-SDK](https://github.com/OPAE/OPAE-SDK) in order to support FPGA DMA. That being said, it will not build or run except for on Intel(R) DevCloud(TM), unless you build the OPAE-SDK(TM) and the MPF Intel(R) Building Block modules on your local Linux installation. If you want to start your implementation of DMA right now, you can start by working off the intel-training-modules dma-loopback example. Alternatively you can wait until the memory controller is finished.
 
-The "devcloud" branch has an experimental version of CLOAD which links into several libraries from the [OPAE-SDK](https://github.com/OPAE/OPAE-SDK) in order to support FPGA DMA. That being said, it will not build or run except for on Intel(R) DevCloud(TM), unless you build the OPAE-SDK(TM) and the MPF Intel(R) Building Block modules on your local Linux installation. It is not stable and there's a bit more work to link it up with CCI-P RTL, but it's worth keeping this in mind for when it's ready.
+The dumb-cload branch has a "dumb" version of CLOAD which is mostly used for testing off the DevCloud. It does not interface with FPGAs, and is currently available for those who want to test out how CLOAD is intended to work (except for FPGA connectivity, it is more or less feature complete).
 
 To build either version, just type in `make bin/cload` in the repository root folder.
 
