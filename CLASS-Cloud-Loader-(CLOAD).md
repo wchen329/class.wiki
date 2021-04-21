@@ -1,20 +1,25 @@
 # CLASS Cloud Loader (CLOAD)
 The second part of CLASS is of course, the Cloud Loader. CLOAD is used to make files and input bytes (like maybe your CPU instructions or input datasets) visible to the FPGA.
 
-## Note About Building
-The master branch has an experimental version of CLOAD which links into several libraries from the [OPAE-SDK](https://github.com/OPAE/OPAE-SDK) in order to support FPGA DMA. That being said, it will not build or run except for on Intel(R) DevCloud(TM), unless you build the OPAE-SDK(TM) and the MPF Intel(R) Building Block modules on your local Linux installation. If you want to start your implementation of DMA right now, you can start by working off the intel-training-modules dma-loopback example. Alternatively you can wait until the memory controller is finished.
+## Summary
+CLOAD merely presents a shared memory region to the FPGA which can be written too by the host. This shared memory region can be accessed through DMA by simply giving read or write requests to the FPGA-side DMA engine. This memory region can be written to on the host by the use of .sr commands. When CLOAD first runs, the DMA engine will essentially stall on any read or write requests until the .run command is given by the user on the host side.
 
-The dumb-cload branch has a "dumb" version of CLOAD which is mostly used for testing off the DevCloud. It does not interface with FPGAs, and is currently available for those who want to test out how CLOAD is intended to work (except for FPGA connectivity, it is more or less feature complete).
+## Building
+The master branch has a version of CLOAD which links into several libraries from the [OPAE-SDK](https://github.com/OPAE/OPAE-SDK) in order to support FPGA DMA. That being said, it will not build or run except for on Intel(R) DevCloud(TM), unless you build the OPAE-SDK(TM) and the MPF Intel(R) Building Block modules on your local Linux installation. The master branch version can also build a version of cload for use with the ASE simulation environment, `cload_sim`.
 
-To build either version, just type in `make bin/cload` in the repository root folder.
+The dumb-cload branch has a "dumb" version of CLOAD which is mostly used for testing off the DevCloud. It does not interface with FPGAs, and is currently available for those who want to test out how CLOAD is intended to work (except for FPGA connectivity, it is more or less feature complete), though it also does not implement the .run directive.
+
+To build either the FPGA connected or dumb versions, just type in `make bin/cload` in the repository root folder.
+
+To build cload for use with the ASE, just type in `make bin/cload_sim` in the repository root folder.
 
 ## Running CLOAD
 To run CLOAD you can either navigate to bin and type ./cload, or you can run it directly with `./bin/cload`.
 
 ## Using CLOAD
-Once you run CLOAD you will be greeted with an interactive prompt of two arrows (>>).
+Once you run CLOAD you will be greeted with an interactive prompt of two arrows (>>). You can enter commands at this prompt.
 When CLOAD first runs, it creates a 64MB memory region (26-bits) for you which can be used to store program instructions or program data.
-The memory region is zeroed out on startup.
+The memory region is zeroed out on startup. Here are a list of some of the commands you can use on the cload command line.
 
 To get help on commands, you can enter `.help`.
 
@@ -29,7 +34,9 @@ If you want to import a file into your address space starting at address 0x0, pe
 .sr command:
 `.sr -r program.bin 0x0`
 
-Or maybe you want to do the opposite, pack bytes from address 0 to 100 into a file called random.dump:
+When you have loaded all that you wanted to into the shared memory region, you can use `.run` to stop blocking the FPGA memory controller and start servicing read and write requests.
+
+Maybe you want to do the opposite, pack bytes from address 0 to 100 into a file called random.dump:
 `.sr -s random.dump 0x0,100`
 
 You also might want to wait until the byte at address 0x200 to become the value 0x10:
@@ -56,7 +63,7 @@ to run the ex.cload file inside the examples directory in the repository, we cou
 If you write a script no need to specify commands interactively anymore.
 
 ## Integrating CLOAD with your RTL
-*Tentative*: We will be providing you with a memctrl.sv which serves as a memory controller that can fetch 64-byte blocks from the CLOAD host-FPGA shared address space. You will be able to connect your cache controllers to this mem_ctrl.sv.
+We are providing you with a memctrl.sv (in the rtl directory) which serves as a memory controller that can fetch 64-byte blocks from the CLOAD host-FPGA shared address space. You will be able to connect your cache controllers to this mem_ctrl.sv.
 
 ## Misc: Pronunciation
 So how does one exactly pronounce "CLOAD?"
