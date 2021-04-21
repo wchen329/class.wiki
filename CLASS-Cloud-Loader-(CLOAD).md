@@ -14,7 +14,10 @@ To build either the FPGA connected or dumb versions, just type in `make bin/cloa
 To build cload for use with the ASE, just type in `make bin/cload_sim` in the repository root folder.
 
 ## Running CLOAD
-To run CLOAD you can either navigate to bin and type ./cload, or you can run it directly with `./bin/cload`.
+To run CLOAD you can either navigate to bin and type ./cload, or you can run it directly with `./bin/cload`. For the FPGA-connected
+version to work, you must have an FPGA already flashed with a bitstream unless you will get an error about FPGA allocation.
+
+If you are on CAE and are looking to run the ASE simulation environment (you know, *after* you ran the tools/environment setup script and built the OPAE for your CAE account), you can run the simulation (after building the bin/cload_sim make target) by navigating to bin and running`./cload` or running `./bin/cload_sim` from the repository root.
 
 ## Using CLOAD
 Once you run CLOAD you will be greeted with an interactive prompt of two arrows (>>). You can enter commands at this prompt.
